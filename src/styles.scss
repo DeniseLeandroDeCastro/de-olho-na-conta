@@ -1,1 +1,59 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+@use 'styles/colors';
+@use 'styles/typography';
+@use 'styles/spacing';
+
+html {
+  min-height: 100%;
+  color-scheme: light;
+
+  @include mat.theme((
+    color: (
+      primary: mat.$magenta-palette,
+      tertiary: mat.$violet-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+
+  @include mat.theme-overrides((
+    primary: var(--color-primary),
+    on-primary: var(--color-surface),
+    secondary: var(--color-secondary),
+    tertiary: var(--color-accent),
+    surface: var(--color-surface),
+    on-surface: var(--color-text-primary),
+    error: var(--color-error),
+    outline: var(--color-border),
+  ));
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-normal);
+
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
