@@ -1,0 +1,52 @@
+{
+  "transactions": [
+    {
+      "id": "1",
+      "description": "Salário",
+      "category": "Renda mensal",
+      "amount": 580000,
+      "type": "income",
+      "date": "2026-12-05"
+    },
+    {
+      "id": "2",
+      "description": "Aluguel",
+      "category": "Moradia",
+      "amount": 150000,
+      "type": "expense",
+      "date": "2026-12-06"
+    },
+    {
+      "id": "3",
+      "description": "Supermercado",
+      "category": "Alimentação",
+      "amount": 45000,
+      "type": "expense",
+      "date": "2026-12-08"
+    },
+    {
+      "id": "4",
+      "description": "Energia elétrica",
+      "category": "Serviços",
+      "amount": 18000,
+      "type": "expense",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "5",
+      "description": "Internet",
+      "category": "Serviços",
+      "amount": 12000,
+      "type": "expense",
+      "date": "2026-12-12"
+    },
+    {
+      "id": "6",
+      "description": "Transporte",
+      "category": "Mobilidade",
+      "amount": 10000,
+      "type": "expense",
+      "date": "2026-12-15"
+    }
+  ]
+}
