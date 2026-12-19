@@ -17,6 +17,16 @@
   --color-error: #C62828;
   --color-warning: #F9A825;
 
+  // Financial summary
+  --color-balance-background: var(--color-primary);
+  --color-balance-text: var(--color-surface);
+
+  --color-income-background: #E3F3EC;
+  --color-income-text: #00695C;
+
+  --color-expense-background: #FCE9E7;
+  --color-expense-text: #A83B3B;
+
   // Borders
   --color-border: #E5E1E8;
 }
