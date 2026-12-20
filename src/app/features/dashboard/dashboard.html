@@ -10,20 +10,17 @@
   <div class="dashboard__summary">
     <app-summary-card
       title="Saldo disponível"
-      [amount]="balance()"
-      type="balance"
-    />
+      [amount]="balance() / 100"
+      type="balance" />
 
     <app-summary-card
       title="Receitas"
-      [amount]="income()"
-      type="income"
-    />
+      [amount]="income() / 100"
+      type="income" />
 
     <app-summary-card
       title="Despesas"
-      [amount]="expense()"
-      type="expense"
-    />
+      [amount]="expense() / 100"
+      type="expense" />
   </div>
 </section>
