@@ -1,0 +1,32 @@
+<aside class="sidebar">
+  <a class="sidebar__brand" routerLink="/">
+    <img
+      class="sidebar__logo"
+      src="images/de-olho-na-conta-logo.webp"
+      alt="De Olho na Conta"
+    />
+  </a>
+
+  <nav
+    class="sidebar__navigation"
+    aria-label="Menu principal"
+  >
+    <span class="sidebar__section-title">
+      Gerenciamento
+    </span>
+
+    @for (item of menuItems; track item.route) {
+      <a
+        class="sidebar__link"
+        [routerLink]="item.route"
+        routerLinkActive="sidebar__link--active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
+      >
+        <mat-icon>{{ item.icon }}</mat-icon>
+
+        <span>{{ item.label }}</span>
+      </a>
+    }
+  </nav>
+</aside>

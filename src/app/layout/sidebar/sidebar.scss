@@ -1,0 +1,120 @@
+@use '../../../styles/breakpoints' as *;
+
+:host {
+  display: block;
+  flex-shrink: 0;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  width: 250px;
+  height: 100dvh;
+  padding: var(--spacing-lg) var(--spacing-md);
+  box-sizing: border-box;
+  background-color: var(--color-sidebar-background);
+  color: var(--color-text-primary);
+  border-right: 1px solid var(--color-border);
+  overflow-y: auto;
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  &__logo {
+    display: block;
+    width: 100%;
+    max-width: 180px;
+    height: auto;
+  }
+
+  &__navigation {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  &__section-title {
+    padding: var(--spacing-sm);
+    margin-bottom: var(--spacing-sm);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    min-height: 48px;
+    padding: var(--spacing-sm) var(--spacing-md);
+    box-sizing: border-box;
+    border-radius: 0.75rem;
+    color: var(--color-text-primary);
+    text-decoration: none;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    transition: background-color 150ms ease;
+
+    mat-icon {
+      flex-shrink: 0;
+    }
+
+    &:hover {
+      background-color: color-mix(
+        in srgb,
+        var(--color-primary) 10%,
+        transparent
+      );
+      color: var(--color-primary);
+    }
+
+    &--active,
+    &--active:hover {
+      background-color: var(--color-primary);
+      color: var(--color-surface);
+      font-weight: 600;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+  }
+}
+
+@media (max-width: $breakpoint-tablet) {
+  .sidebar {
+    width: 72px;
+    padding: var(--spacing-sm);
+
+    &__brand {
+      padding: var(--spacing-xs);
+    }
+
+    &__section-title {
+      display: none;
+    }
+
+    &__link {
+      justify-content: center;
+      padding: var(--spacing-sm);
+
+      span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+    }
+  }
+}

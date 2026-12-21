@@ -23,6 +23,18 @@ describe('App', () => {
     expect(component).toBeTruthy();
   });
 
+  it('should render the app shell', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    expect(compiled.querySelector('.app-shell')).not.toBeNull();
+  });
+
+  it('should render the sidebar component', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    expect(compiled.querySelector('app-sidebar')).not.toBeNull();
+  });
+
   it('should render the header component', () => {
     const compiled = fixture.nativeElement as HTMLElement;
 
@@ -39,5 +51,14 @@ describe('App', () => {
     const compiled = fixture.nativeElement as HTMLElement;
 
     expect(compiled.querySelector('main router-outlet')).not.toBeNull();
+  });
+
+  it('should display the application logo only in the sidebar', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    const logos = compiled.querySelectorAll('img[src="images/de-olho-na-conta-logo.webp"]');
+
+    expect(logos.length).toBe(1);
+    expect(logos[0].closest('app-sidebar')).not.toBeNull();
   });
 });

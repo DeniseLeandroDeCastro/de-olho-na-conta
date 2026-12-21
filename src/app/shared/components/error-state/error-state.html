@@ -1,0 +1,20 @@
+<div class="error-state" role="alert">
+  <img
+    class="error-state__image"
+    [src]="image()"
+    alt=""
+    width="180"
+  />
+
+  <h3 class="error-state__message">
+    {{ message() }}
+  </h3>
+
+  <button
+    class="error-state__button"
+    type="button"
+    (click)="retry.emit()"
+  >
+    {{ buttonLabel() }}
+  </button>
+</div>

@@ -25,16 +25,15 @@ describe('Header', () => {
     expect(header).not.toBeNull();
   });
 
-  it('should display the application logo', () => {
-    const logo = fixture.nativeElement.querySelector('img');
+  it('should display the header title', () => {
+    const title = fixture.nativeElement.querySelector('.header__title');
 
-    expect(logo).not.toBeNull();
-    expect(logo.getAttribute('src')).toContain('images/de-olho-na-conta-logo.webp');
+    expect(title.textContent.trim()).toBe('Minha conta');
   });
 
-  it('should provide an accessible description for the logo', () => {
+  it('should not display the application logo', () => {
     const logo = fixture.nativeElement.querySelector('img');
 
-    expect(logo.getAttribute('alt')).toBe('De Olho na Conta');
+    expect(logo).toBeNull();
   });
 });

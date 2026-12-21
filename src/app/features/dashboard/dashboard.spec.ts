@@ -1,17 +1,47 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { registerLocaleData } from '@angular/common';
 import localePt from '@angular/common/locales/pt';
+import { of } from 'rxjs';
+
 import { Dashboard } from './dashboard';
+import { Transaction } from '../../core/models/transaction';
+import { TransactionService } from '../../core/services/transaction';
 
 describe('Dashboard', () => {
   let component: Dashboard;
   let fixture: ComponentFixture<Dashboard>;
+
+  const incomeTransaction: Transaction = {
+    id: '1',
+    description: 'Salário',
+    category: 'Receitas',
+    amount: 580000,
+    type: 'income',
+    date: '2026-12-01',
+  };
+
+  const expenseTransaction: Transaction = {
+    id: '2',
+    description: 'Despesas mensais',
+    category: 'Despesas',
+    amount: 235000,
+    type: 'expense',
+    date: '2026-12-05',
+  };
 
   beforeEach(async () => {
     registerLocaleData(localePt);
 
     await TestBed.configureTestingModule({
       imports: [Dashboard],
+      providers: [
+        {
+          provide: TransactionService,
+          useValue: {
+            getTransactions: () => of([incomeTransaction, expenseTransaction]),
+          },
+        },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Dashboard);
@@ -24,31 +54,35 @@ describe('Dashboard', () => {
   });
 
   it('should calculate the initial balance', () => {
-    expect(component.balance()).toBe(3450);
+    expect(component.balance()).toBe(345000);
   });
 
   it('should recalculate balance when income changes', () => {
-    component.income.set(7000);
+    component.transactions.set([{ ...incomeTransaction, amount: 700000 }, expenseTransaction]);
 
-    expect(component.balance()).toBe(4650);
+    expect(component.balance()).toBe(465000);
   });
 
   it('should recalculate balance when expense changes', () => {
-    component.expense.set(3000);
+    component.transactions.set([incomeTransaction, { ...expenseTransaction, amount: 300000 }]);
 
-    expect(component.balance()).toBe(2800);
+    expect(component.balance()).toBe(280000);
   });
 
   it('should calculate a negative balance', () => {
-    component.income.set(1000);
-    component.expense.set(1500);
+    component.transactions.set([
+      { ...incomeTransaction, amount: 100000 },
+      { ...expenseTransaction, amount: 150000 },
+    ]);
 
-    expect(component.balance()).toBe(-500);
+    expect(component.balance()).toBe(-50000);
   });
 
   it('should calculate a zero balance', () => {
-    component.income.set(2000);
-    component.expense.set(2000);
+    component.transactions.set([
+      { ...incomeTransaction, amount: 200000 },
+      { ...expenseTransaction, amount: 200000 },
+    ]);
 
     expect(component.balance()).toBe(0);
   });

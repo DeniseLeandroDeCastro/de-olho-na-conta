@@ -1,20 +1,31 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  signal,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { finalize } from 'rxjs';
 
 import { SummaryCard } from '../../shared/components/summary-card/summary-card';
+import { Loading } from '../../shared/components/loading/loading';
+import { EmptyState } from '../../shared/components/empty-state/empty-state';
+import { ErrorState } from '../../shared/components/error-state/error-state';
 import { Transaction } from '../../core/models/transaction';
 import { TransactionService } from '../../core/services/transaction';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [SummaryCard],
+  imports: [SummaryCard, Loading, EmptyState, ErrorState],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Dashboard {
   private readonly transactionService = inject(TransactionService);
+  private readonly destroyRef = inject(DestroyRef);
 
   readonly transactions = signal<Transaction[]>([]);
   readonly isLoading = signal(true);
@@ -35,10 +46,17 @@ export class Dashboard {
   readonly balance = computed(() => this.income() - this.expense());
 
   constructor() {
+    this.loadTransactions();
+  }
+
+  loadTransactions(): void {
+    this.isLoading.set(true);
+    this.errorMessage.set(null);
+
     this.transactionService
       .getTransactions()
       .pipe(
-        takeUntilDestroyed(),
+        takeUntilDestroyed(this.destroyRef),
         finalize(() => this.isLoading.set(false)),
       )
       .subscribe({
