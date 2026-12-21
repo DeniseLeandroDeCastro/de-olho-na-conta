@@ -1,6 +1,6 @@
 # DeOlhoNaConta
 
-<img width="280" height="239" alt="de-olho-na-conta-logo" src="https://github.com/user-attachments/assets/ff62e176-9116-481b-8230-06539ddc6922" />
+<img width="380" height="339" alt="de-olho-na-conta-logo" src="https://github.com/user-attachments/assets/490a85bb-bf84-4542-9b4a-6b543c2da833" />
 
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.7.
