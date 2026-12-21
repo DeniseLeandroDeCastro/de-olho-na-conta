@@ -1,0 +1,38 @@
+<div class="transaction-item">
+  <div class="transaction-item__image">
+    @if (categoryImage(); as image) {
+      <img
+        [src]="image"
+        alt=""
+        width="48"
+        height="48"
+      />
+    }
+  </div>
+
+  <div class="transaction-item__details">
+    <span class="transaction-item__description">
+      {{ transaction().description }}
+    </span>
+
+    <span class="transaction-item__category">
+      {{ transaction().category }}
+    </span>
+  </div>
+
+  <time
+    class="transaction-item__date"
+    [attr.datetime]="transaction().date"
+  >
+    {{ transaction().date | date: 'dd/MM/yyyy' }}
+  </time>
+
+  <span
+    class="transaction-item__amount"
+    [class.transaction-item__amount--income]="isIncome()"
+    [class.transaction-item__amount--expense]="!isIncome()"
+  >
+    {{ isIncome() ? '+' : '−' }}
+    {{ amount() | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}
+  </span>
+</div>

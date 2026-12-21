@@ -27,7 +27,7 @@
     {
       "id": "4",
       "description": "Energia elétrica",
-      "category": "Serviços",
+      "category": "Energia",
       "amount": 18000,
       "type": "expense",
       "date": "2026-12-10"
@@ -35,7 +35,7 @@
     {
       "id": "5",
       "description": "Internet",
-      "category": "Serviços",
+      "category": "Internet",
       "amount": 12000,
       "type": "expense",
       "date": "2026-12-12"
@@ -43,7 +43,7 @@
     {
       "id": "6",
       "description": "Transporte",
-      "category": "Mobilidade",
+      "category": "Transporte",
       "amount": 10000,
       "type": "expense",
       "date": "2026-12-15"

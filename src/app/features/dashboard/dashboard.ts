@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { finalize } from 'rxjs';
+import { TransactionList } from '../../shared/components/transaction-list/transaction-list';
 
 import { SummaryCard } from '../../shared/components/summary-card/summary-card';
 import { Loading } from '../../shared/components/loading/loading';
@@ -18,7 +19,7 @@ import { TransactionService } from '../../core/services/transaction';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [SummaryCard, Loading, EmptyState, ErrorState],
+  imports: [SummaryCard, Loading, EmptyState, ErrorState, TransactionList],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

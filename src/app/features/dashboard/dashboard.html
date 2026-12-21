@@ -41,6 +41,10 @@
         title="Nenhuma movimentação cadastrada"
         description="Suas movimentações serão exibidas aqui."
       />
+    } @else {
+      <app-transaction-list
+        [transactions]="transactions()"
+      />
     }
   }
 </section>

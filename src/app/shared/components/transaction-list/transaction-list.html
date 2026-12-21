@@ -1,0 +1,19 @@
+<section class="transaction-list">
+  <header class="transaction-list__header">
+    <h2 class="transaction-list__title">
+      {{ title() }}
+    </h2>
+
+    <p class="transaction-list__description">
+      {{ description() }}
+    </p>
+  </header>
+
+  <ul class="transaction-list__items">
+    @for (transaction of sortedTransactions(); track transaction.id) {
+      <li class="transaction-list__item">
+        <app-transaction-item [transaction]="transaction" />
+      </li>
+    }
+  </ul>
+</section>
