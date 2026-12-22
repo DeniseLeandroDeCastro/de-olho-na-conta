@@ -1,0 +1,25 @@
+<section class="income-expense-chart">
+  <header class="income-expense-chart__header">
+    <h2 class="income-expense-chart__title">
+      Receitas e despesas
+    </h2>
+
+    <p class="income-expense-chart__description">
+      Compare seus recebimentos e gastos.
+    </p>
+  </header>
+
+  <div class="income-expense-chart__content">
+    <canvas
+      #chartCanvas
+      role="img"
+      [attr.aria-label]="
+        'Comparativo financeiro. Receitas: ' +
+        income() / 100 +
+        ' reais. Despesas: ' +
+        expense() / 100 +
+        ' reais.'
+      "
+    ></canvas>
+  </div>
+</section>

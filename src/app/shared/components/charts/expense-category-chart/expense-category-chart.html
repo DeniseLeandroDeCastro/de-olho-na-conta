@@ -1,0 +1,57 @@
+<section class="expense-category-chart">
+  <header class="expense-category-chart__header">
+    <h2 class="expense-category-chart__title">
+      Despesas por categoria
+    </h2>
+
+    <p class="expense-category-chart__description">
+      Descubra para onde vai seu dinheiro.
+    </p>
+  </header>
+
+  <div class="expense-category-chart__content">
+    <canvas
+      #chartCanvas
+      role="img"
+      aria-label="Gráfico de distribuição das despesas por categoria"
+    ></canvas>
+
+    <div class="expense-category-chart__total">
+      <span>Total de despesas</span>
+
+      <strong>
+        {{ totalExpense() / 100 | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}
+      </strong>
+    </div>
+  </div>
+
+  @if (categories().length > 0) {
+    <ul class="expense-category-chart__legend">
+      @for (category of categories(); track category.name) {
+        <li class="expense-category-chart__legend-item">
+          <span
+            class="expense-category-chart__indicator"
+            [style.background-color]="'var(' + category.color + ')'"
+            aria-hidden="true"
+          ></span>
+
+          <span class="expense-category-chart__category">
+            {{ category.name }}
+          </span>
+
+          <span class="expense-category-chart__percentage">
+            {{ category.percentage | percent: '1.1-1' : 'pt-BR' }}
+          </span>
+
+          <strong class="expense-category-chart__amount">
+            {{ category.amount / 100 | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}
+          </strong>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="expense-category-chart__empty">
+      Nenhuma despesa registrada.
+    </p>
+  }
+</section>

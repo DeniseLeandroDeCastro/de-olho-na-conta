@@ -16,10 +16,20 @@ import { EmptyState } from '../../shared/components/empty-state/empty-state';
 import { ErrorState } from '../../shared/components/error-state/error-state';
 import { Transaction } from '../../core/models/transaction';
 import { TransactionService } from '../../core/services/transaction';
+import { IncomeExpenseChart } from '../../shared/components/charts/income-expense-chart/income-expense-chart';
+import { ExpenseCategoryChart } from '../../shared/components/charts/expense-category-chart/expense-category-chart';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [SummaryCard, Loading, EmptyState, ErrorState, TransactionList],
+  imports: [
+    SummaryCard,
+    Loading,
+    EmptyState,
+    ErrorState,
+    TransactionList,
+    IncomeExpenseChart,
+    ExpenseCategoryChart,
+  ],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -42,6 +42,17 @@
         description="Suas movimentações serão exibidas aqui."
       />
     } @else {
+      <div class="dashboard__charts">
+        <app-income-expense-chart
+          [income]="income()"
+          [expense]="expense()"
+        />
+
+        <app-expense-category-chart
+          [transactions]="transactions()"
+        />
+      </div>
+
       <app-transaction-list
         [transactions]="transactions()"
       />

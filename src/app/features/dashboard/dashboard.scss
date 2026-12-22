@@ -42,3 +42,16 @@
 app-transaction-list {
   margin-top: var(--spacing-lg);
 }
+
+.dashboard__charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-lg);
+}
+
+@media (max-width: bp.$breakpoint-desktop) {
+  .dashboard__charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

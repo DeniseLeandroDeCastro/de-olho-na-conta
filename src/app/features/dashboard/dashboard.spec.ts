@@ -1,11 +1,33 @@
+import { Component, input } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { registerLocaleData } from '@angular/common';
+import { By } from '@angular/platform-browser';
 import localePt from '@angular/common/locales/pt';
 import { Observable, of, Subject, throwError } from 'rxjs';
 
 import { Dashboard } from './dashboard';
 import { Transaction } from '../../core/models/transaction';
 import { TransactionService } from '../../core/services/transaction';
+
+import { IncomeExpenseChart } from '../../shared/components/charts/income-expense-chart/income-expense-chart';
+import { ExpenseCategoryChart } from '../../shared/components/charts/expense-category-chart/expense-category-chart';
+
+@Component({
+  selector: 'app-income-expense-chart',
+  template: '',
+})
+class IncomeExpenseChartStub {
+  readonly income = input.required<number>();
+  readonly expense = input.required<number>();
+}
+
+@Component({
+  selector: 'app-expense-category-chart',
+  template: '',
+})
+class ExpenseCategoryChartStub {
+  readonly transactions = input.required<readonly Transaction[]>();
+}
 
 describe('Dashboard', () => {
   let component: Dashboard;
@@ -54,7 +76,22 @@ describe('Dashboard', () => {
           },
         },
       ],
-    }).compileComponents();
+    })
+      .overrideComponent(Dashboard, {
+        remove: {
+          imports: [
+            IncomeExpenseChart,
+            ExpenseCategoryChart,
+          ],
+        },
+        add: {
+          imports: [
+            IncomeExpenseChartStub,
+            ExpenseCategoryChartStub,
+          ],
+        },
+      })
+      .compileComponents();
 
     fixture = TestBed.createComponent(Dashboard);
     component = fixture.componentInstance;
@@ -276,6 +313,165 @@ describe('Dashboard', () => {
 
     expect(
       element.querySelector('app-transaction-list'),
+    ).not.toBeNull();
+  });
+
+  it('should render both charts when transactions exist', () => {
+    expect(
+      fixture.debugElement.query(
+        By.directive(IncomeExpenseChartStub),
+      ),
+    ).not.toBeNull();
+
+    expect(
+      fixture.debugElement.query(
+        By.directive(ExpenseCategoryChartStub),
+      ),
+    ).not.toBeNull();
+  });
+
+  it('should pass income and expense amounts to the chart', () => {
+    const chart = fixture.debugElement.query(
+      By.directive(IncomeExpenseChartStub),
+    ).componentInstance as IncomeExpenseChartStub;
+
+    expect(chart.income()).toBe(580000);
+    expect(chart.expense()).toBe(235000);
+  });
+
+  it('should pass transactions to the expense category chart', () => {
+    const chart = fixture.debugElement.query(
+      By.directive(ExpenseCategoryChartStub),
+    ).componentInstance as ExpenseCategoryChartStub;
+
+    expect(chart.transactions()).toEqual([
+      incomeTransaction,
+      expenseTransaction,
+    ]);
+  });
+
+  it('should update chart inputs when transactions change', () => {
+    const updatedTransactions: Transaction[] = [
+      { ...incomeTransaction, amount: 800000 },
+      { ...expenseTransaction, amount: 350000 },
+    ];
+
+    component.transactions.set(updatedTransactions);
+    fixture.detectChanges();
+
+    const incomeExpenseChart = fixture.debugElement.query(
+      By.directive(IncomeExpenseChartStub),
+    ).componentInstance as IncomeExpenseChartStub;
+
+    const expenseCategoryChart = fixture.debugElement.query(
+      By.directive(ExpenseCategoryChartStub),
+    ).componentInstance as ExpenseCategoryChartStub;
+
+    expect(incomeExpenseChart.income()).toBe(800000);
+    expect(incomeExpenseChart.expense()).toBe(350000);
+
+    expect(expenseCategoryChart.transactions()).toEqual(
+      updatedTransactions,
+    );
+  });
+
+  it('should not render charts when transactions are empty', () => {
+    transactionsResponse = of([]);
+
+    component.loadTransactions();
+    fixture.detectChanges();
+
+    expect(
+      fixture.debugElement.query(
+        By.directive(IncomeExpenseChartStub),
+      ),
+    ).toBeNull();
+
+    expect(
+      fixture.debugElement.query(
+        By.directive(ExpenseCategoryChartStub),
+      ),
+    ).toBeNull();
+  });
+
+  it('should not render charts while loading transactions', () => {
+    const response = new Subject<Transaction[]>();
+
+    transactionsResponse = response.asObservable();
+
+    component.loadTransactions();
+    fixture.detectChanges();
+
+    expect(
+      fixture.debugElement.query(
+        By.directive(IncomeExpenseChartStub),
+      ),
+    ).toBeNull();
+
+    expect(
+      fixture.debugElement.query(
+        By.directive(ExpenseCategoryChartStub),
+      ),
+    ).toBeNull();
+
+    response.complete();
+  });
+
+  it('should not render charts when the request fails', () => {
+    transactionsResponse = throwError(
+      () => new Error('Request failed'),
+    );
+
+    component.loadTransactions();
+    fixture.detectChanges();
+
+    expect(
+      fixture.debugElement.query(
+        By.directive(IncomeExpenseChartStub),
+      ),
+    ).toBeNull();
+
+    expect(
+      fixture.debugElement.query(
+        By.directive(ExpenseCategoryChartStub),
+      ),
+    ).toBeNull();
+  });
+
+  it('should render charts after successfully retrying a failed request', () => {
+    transactionsResponse = throwError(
+      () => new Error('Request failed'),
+    );
+
+    component.loadTransactions();
+    fixture.detectChanges();
+
+    transactionsResponse = of([
+      incomeTransaction,
+      expenseTransaction,
+    ]);
+
+    const element = fixture.nativeElement as HTMLElement;
+
+    const retryButton = element.querySelector<HTMLButtonElement>(
+      'app-error-state button',
+    );
+
+    expect(retryButton).not.toBeNull();
+
+    retryButton!.click();
+    fixture.detectChanges();
+
+    expect(
+      fixture.debugElement.query(
+        By.directive(IncomeExpenseChartStub),
+      ),
+    ).not.toBeNull();
+
+    expect(
+      fixture.debugElement.query(
+        By.directive(ExpenseCategoryChartStub),
+      ),
     ).not.toBeNull();
   });
 });
