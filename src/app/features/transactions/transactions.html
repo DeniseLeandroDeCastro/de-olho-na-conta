@@ -1,0 +1,94 @@
+<section
+  class="transactions"
+  aria-labelledby="transactions-title"
+>
+  <div class="transactions__heading">
+    <h1 id="transactions-title">Movimentações</h1>
+
+    <p>
+      Consulte e gerencie suas receitas e despesas.
+    </p>
+  </div>
+
+  @if (isLoading()) {
+    <app-loading
+      message="Carregando suas movimentações..."
+    />
+  } @else if (errorMessage(); as message) {
+    <app-error-state
+      image="images/error-transactions.webp"
+      [message]="message"
+      (retry)="loadTransactions()"
+    />
+  } @else if (transactions().length === 0) {
+    <app-empty-state
+      image="images/empty-transactions.webp"
+      title="Nenhuma movimentação cadastrada"
+      description="Suas movimentações serão exibidas aqui."
+    />
+  } @else {
+    <div class="transactions__filters">
+      <mat-form-field appearance="outline">
+        <mat-label>Pesquisar movimentação</mat-label>
+
+        <mat-icon matPrefix>search</mat-icon>
+
+        <input
+          matInput
+          type="search"
+          placeholder="Digite uma descrição"
+          [value]="searchTerm()"
+          (input)="updateSearchTerm($any($event.target).value)"
+        />
+      </mat-form-field>
+
+      <div class="transactions__filter-options">
+        <mat-form-field appearance="outline">
+          <mat-label>Tipo</mat-label>
+
+          <mat-select
+            [value]="selectedType()"
+            (selectionChange)="updateSelectedType($event.value)"
+          >
+            <mat-option value="all">Todas</mat-option>
+            <mat-option value="income">Receitas</mat-option>
+            <mat-option value="expense">Despesas</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Categoria</mat-label>
+
+          <mat-select
+            [value]="selectedCategory()"
+            (selectionChange)="updateSelectedCategory($event.value)"
+          >
+            <mat-option value="all">
+              Todas as categorias
+            </mat-option>
+
+            @for (category of categories(); track category) {
+              <mat-option [value]="category">
+                {{ category }}
+              </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+
+    @if (filteredTransactions().length === 0) {
+      <app-empty-state
+        image="images/empty-transactions.webp"
+        title="Nenhuma movimentação encontrada"
+        description="Tente alterar os filtros ou pesquisar por outra descrição."
+      />
+    } @else {
+      <app-transaction-list
+        title="Todas as movimentações"
+        description="Consulte seu histórico de receitas e despesas."
+        [transactions]="filteredTransactions()"
+      />
+    }
+  }
+</section>
