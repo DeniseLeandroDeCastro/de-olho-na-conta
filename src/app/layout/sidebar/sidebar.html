@@ -1,5 +1,9 @@
 <aside class="sidebar">
-  <a class="sidebar__brand" routerLink="/">
+  <a
+    class="sidebar__brand"
+    routerLink="/"
+    (click)="menuItemSelected.emit()"
+  >
     <img
       class="sidebar__logo"
       src="images/de-olho-na-conta-logo.webp"
@@ -22,6 +26,7 @@
         routerLinkActive="sidebar__link--active"
         [routerLinkActiveOptions]="{ exact: true }"
         ariaCurrentWhenActive="page"
+        (click)="menuItemSelected.emit()"
       >
         <mat-icon>{{ item.icon }}</mat-icon>
 

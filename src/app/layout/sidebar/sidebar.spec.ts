@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { Sidebar } from './sidebar';
 
 describe('Sidebar', () => {
@@ -11,6 +11,10 @@ describe('Sidebar', () => {
       imports: [Sidebar],
       providers: [provideRouter([])],
     }).compileComponents();
+
+    const router = TestBed.inject(Router);
+
+    vi.spyOn(router, 'navigateByUrl').mockResolvedValue(true);
 
     fixture = TestBed.createComponent(Sidebar);
     component = fixture.componentInstance;
@@ -92,5 +96,40 @@ describe('Sidebar', () => {
       '/categories',
       '/settings',
     ]);
+  });
+
+  it('should emit menuItemSelected when the brand is clicked', () => {
+    const emitSpy = vi.spyOn(component.menuItemSelected, 'emit');
+
+    const element = fixture.nativeElement as HTMLElement;
+
+    const brand = element.querySelector<HTMLAnchorElement>('.sidebar__brand');
+
+    expect(brand).not.toBeNull();
+
+    brand!.click();
+
+    expect(emitSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    ['Visão geral', '/'],
+    ['Movimentações', '/transactions'],
+    ['Receitas', '/income'],
+    ['Despesas', '/expenses'],
+    ['Categorias', '/categories'],
+    ['Configurações', '/settings'],
+  ])('should emit menuItemSelected when %s is clicked', (_, route) => {
+    const emitSpy = vi.spyOn(component.menuItemSelected, 'emit');
+
+    const element = fixture.nativeElement as HTMLElement;
+
+    const link = element.querySelector<HTMLAnchorElement>(`.sidebar__link[href="${route}"]`);
+
+    expect(link).not.toBeNull();
+
+    link!.click();
+
+    expect(emitSpy).toHaveBeenCalledTimes(1);
   });
 });

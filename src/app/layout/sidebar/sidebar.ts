@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, output } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 
@@ -10,6 +10,8 @@ import { MatIconModule } from '@angular/material/icon';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Sidebar {
+  readonly menuItemSelected = output<void>();
+
   readonly menuItems = [
     { label: 'Visão geral', icon: 'dashboard', route: '/' },
     { label: 'Movimentações', icon: 'swap_horiz', route: '/transactions' },

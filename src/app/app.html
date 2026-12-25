@@ -1,8 +1,27 @@
-<div class="app-shell">
-  <app-sidebar />
+<div
+  class="app-shell"
+  (keydown.escape)="closeMenu()"
+>
+  <app-sidebar
+    id="main-sidebar"
+    [class.app-shell__sidebar--open]="isMenuOpen()"
+    (menuItemSelected)="closeMenu()"
+  />
+
+  @if (isMenuOpen()) {
+    <button
+      type="button"
+      class="app-shell__overlay"
+      aria-label="Fechar menu"
+      (click)="closeMenu()"
+    ></button>
+  }
 
   <div class="app-shell__content">
-    <app-header />
+    <app-header
+      [isMenuOpen]="isMenuOpen()"
+      (menuToggle)="toggleMenu()"
+    />
 
     <main class="app-shell__main">
       <router-outlet />

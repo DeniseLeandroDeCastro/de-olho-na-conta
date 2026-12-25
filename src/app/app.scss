@@ -1,3 +1,5 @@
+@use '../styles/breakpoints' as bp;
+
 :host {
   display: block;
   min-height: 100dvh;
@@ -18,5 +20,45 @@
   &__main {
     flex: 1;
     min-width: 0;
+  }
+
+  &__overlay {
+    display: none;
+  }
+}
+
+@media (max-width: bp.$breakpoint-tablet) {
+  .app-shell {
+    app-sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100dvh;
+      z-index: 100;
+      visibility: hidden;
+      transform: translateX(-100%);
+      transition: transform 200ms ease,
+      visibility 200ms;
+    }
+
+    app-sidebar.app-shell__sidebar--open {
+      visibility: visible;
+      transform: translateX(0);
+    }
+
+    &__overlay {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      border: 0;
+      padding: 0;
+      background-color: color-mix(
+        in srgb,
+        var(--color-text-primary) 40%,
+        transparent
+      );
+      cursor: pointer;
+    }
   }
 }

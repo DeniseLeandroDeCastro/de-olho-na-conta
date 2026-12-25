@@ -61,4 +61,118 @@ describe('App', () => {
     expect(logos.length).toBe(1);
     expect(logos[0].closest('app-sidebar')).not.toBeNull();
   });
+
+  it('should initialize with the menu closed', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    expect(component.isMenuOpen()).toBe(false);
+
+    expect(compiled.querySelector('.app-shell__sidebar--open')).toBeNull();
+
+    expect(compiled.querySelector('.app-shell__overlay')).toBeNull();
+  });
+
+  it('should open the menu when toggleMenu is called', () => {
+    component.toggleMenu();
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    expect(component.isMenuOpen()).toBe(true);
+
+    expect(compiled.querySelector('.app-shell__sidebar--open')).not.toBeNull();
+  });
+
+  it('should close the menu when toggleMenu is called twice', () => {
+    component.toggleMenu();
+    component.toggleMenu();
+    fixture.detectChanges();
+
+    expect(component.isMenuOpen()).toBe(false);
+  });
+
+  it('should close the menu when closeMenu is called', () => {
+    component.toggleMenu();
+    component.closeMenu();
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    expect(component.isMenuOpen()).toBe(false);
+
+    expect(compiled.querySelector('.app-shell__sidebar--open')).toBeNull();
+  });
+
+  it('should open the menu when the header menu button is clicked', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    const menuButton = compiled.querySelector<HTMLButtonElement>('.header__menu-button');
+
+    expect(menuButton).not.toBeNull();
+
+    menuButton!.click();
+    fixture.detectChanges();
+
+    expect(component.isMenuOpen()).toBe(true);
+
+    expect(compiled.querySelector('.app-shell__overlay')).not.toBeNull();
+  });
+
+  it('should close the menu when the overlay is clicked', () => {
+    component.toggleMenu();
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    const overlay = compiled.querySelector<HTMLButtonElement>('.app-shell__overlay');
+
+    expect(overlay).not.toBeNull();
+
+    overlay!.click();
+    fixture.detectChanges();
+
+    expect(component.isMenuOpen()).toBe(false);
+
+    expect(compiled.querySelector('.app-shell__overlay')).toBeNull();
+  });
+
+  it('should close the menu when a sidebar item is selected', () => {
+    component.toggleMenu();
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    const menuItem = compiled.querySelector<HTMLAnchorElement>('.sidebar__link');
+
+    expect(menuItem).not.toBeNull();
+
+    menuItem!.click();
+    fixture.detectChanges();
+
+    expect(component.isMenuOpen()).toBe(false);
+  });
+
+  it('should close the menu when Escape is pressed', () => {
+    component.toggleMenu();
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    const appShell = compiled.querySelector('.app-shell');
+
+    expect(appShell).not.toBeNull();
+
+    appShell!.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: 'Escape',
+        bubbles: true,
+      }),
+    );
+
+    fixture.detectChanges();
+
+    expect(component.isMenuOpen()).toBe(false);
+
+    expect(compiled.querySelector('.app-shell__overlay')).toBeNull();
+  });
 });

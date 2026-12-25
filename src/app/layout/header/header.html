@@ -1,5 +1,18 @@
 <header class="header">
   <div class="header__content">
+    <button
+      type="button"
+      class="header__menu-button"
+      [attr.aria-label]="isMenuOpen() ? 'Fechar menu' : 'Abrir menu'"
+      [attr.aria-expanded]="isMenuOpen()"
+      aria-controls="main-sidebar"
+      (click)="menuToggle.emit()"
+    >
+      <mat-icon>
+        {{ isMenuOpen() ? 'close' : 'menu' }}
+      </mat-icon>
+    </button>
+
     <span class="header__title">Minha conta</span>
   </div>
 </header>

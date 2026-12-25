@@ -92,29 +92,6 @@
 
 @media (max-width: $breakpoint-tablet) {
   .sidebar {
-    width: 72px;
-    padding: var(--spacing-sm);
-
-    &__brand {
-      padding: var(--spacing-xs);
-    }
-
-    &__section-title {
-      display: none;
-    }
-
-    &__link {
-      justify-content: center;
-      padding: var(--spacing-sm);
-
-      span {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-        white-space: nowrap;
-      }
-    }
+    width: min(250px, 85vw);
   }
 }
