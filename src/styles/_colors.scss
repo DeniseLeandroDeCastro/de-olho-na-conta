@@ -1,13 +1,17 @@
 :root {
   // Brand colors
-  --color-primary: #782A91;
-  --color-secondary: #007D78;
+  --color-primary: #4449A0;
+  --color-secondary: #00845F;
   --color-accent: #FFB800;
 
   // Background and surfaces
   --color-background: #FAF8F5;
   --color-surface: #FFFFFF;
-  --color-sidebar-background: #F0E5F4;
+
+  // Sidebar and header
+  --color-sidebar-background: #25264D;
+  --color-sidebar-text: #FFFFFF;
+  --color-sidebar-active: #5056A8;
 
   // Text
   --color-text-primary: #252238;
@@ -20,23 +24,36 @@
 
   // Financial summary
   --color-balance-background: var(--color-primary);
-  --color-balance-text: var(--color-surface);
+  --color-balance-text: #FFFFFF;
 
-  --color-income-background: #E3F3EC;
+  --color-income-background: #00845F;
   --color-income-text: #00695C;
 
-  --color-expense-background: #FCE9E7;
-  --color-expense-text: #A83B3B;
+  --color-expense-background: #B91C32;
+  --color-expense-text: #B91C32;
+
+  --color-summary-text: #FFFFFF;
+
+  // Content cards
+  --color-income-expense-chart-background: #DCE5FF;
+  --color-expense-category-chart-background: #E2DDF7;
+  --color-transaction-list-background: #E5E9FC;
+  --color-transaction-header: #4449A0;
+  --color-transaction-row-odd: #C5C9EB;
+  --color-transaction-row-even: #D5D8F0;
+  --color-transaction-form-background: #C5C9EB;
+  --color-transaction-form-field-background: #E5E9FC;
+  --color-transaction-form-border: #777DAE;
 
   // Borders
   --color-border: #E5E1E8;
 
   // Chart colors
-  --color-chart-purple: #782A91;
-  --color-chart-teal: #007D78;
+  --color-chart-purple: #4449A0;
+  --color-chart-teal: #00845F;
   --color-chart-yellow: #FFB800;
   --color-chart-blue: #508AC7;
-  --color-chart-coral: #D66D72;
+  --color-chart-coral: #B91C32;
   --color-chart-green: #65A765;
   --color-chart-orange: #E68A45;
   --color-chart-lavender: #A18AC7;

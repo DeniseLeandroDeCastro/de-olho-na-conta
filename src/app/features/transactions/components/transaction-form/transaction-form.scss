@@ -1,0 +1,208 @@
+@use '../../../../../styles/breakpoints' as bp;
+@use '@angular/material' as mat;
+
+.transaction-form {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: var(--spacing-lg) var(--spacing-md);
+
+  &__heading {
+    margin-bottom: var(--spacing-xl);
+
+    h1 {
+      margin: 0 0 var(--spacing-xs);
+      color: var(--color-text-primary);
+      font-size: var(--font-size-2xl);
+      font-weight: var(--font-weight-bold);
+    }
+
+    p {
+      margin: 0;
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-md);
+    }
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+    background-color: var(--color-transaction-form-background);
+    border: 1px solid var(--color-transaction-form-border);
+    border-radius: 1rem;
+  }
+
+  &__type {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+
+    legend {
+      margin-bottom: var(--spacing-md);
+      color: var(--color-text-primary);
+      font-weight: var(--font-weight-bold);
+    }
+  }
+
+  &__type-options {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-md);
+  }
+
+  &__option {
+    display: flex;
+    align-items: center;
+    min-height: 76px;
+    padding: var(--spacing-sm);
+    border: 1px solid transparent;
+    border-radius: 0.75rem;
+    box-sizing: border-box;
+    cursor: pointer;
+
+    &--income {
+      background: #E3F3EC;
+      color: #00695C;
+
+      &.mat-mdc-radio-checked {
+        border-color: #00695C;
+      }
+    }
+
+    &--income {
+      background-color: var(--color-income-background);
+      color: var(--color-summary-text);
+
+      &.mat-mdc-radio-checked {
+        border-color: var(--color-summary-text);
+      }
+    }
+
+    &--expense {
+      background-color: var(--color-expense-background);
+      color: var(--color-summary-text);
+
+      &.mat-mdc-radio-checked {
+        border-color: var(--color-summary-text);
+      }
+    }
+
+    @include mat.radio-overrides((
+      unselected-icon-color: var(--color-summary-text),
+      unselected-hover-icon-color: var(--color-summary-text),
+      selected-icon-color: var(--color-summary-text),
+      selected-hover-icon-color: var(--color-summary-text),
+      label-text-color: var(--color-summary-text),
+    ));
+  }
+
+  &__option-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+
+    strong {
+      font-size: var(--font-size-md);
+    }
+
+    small {
+      color: var(--color-summary-text);
+    }
+  }
+
+  &__fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-md);
+  }
+
+  mat-form-field {
+    display: block;
+    width: 100%;
+    min-width: 0;
+
+    @include mat.form-field-overrides((
+      outlined-outline-color: var(--color-transaction-form-border),
+      outlined-hover-outline-color: var(--color-primary),
+      outlined-focus-outline-color: var(--color-primary),
+      outlined-label-text-color: var(--color-text-primary),
+      outlined-input-text-color: var(--color-text-primary),
+      outlined-input-text-placeholder-color: var(--color-text-secondary),
+    ));
+
+    @include mat.select-overrides((
+      enabled-trigger-text-color: var(--color-text-primary),
+      enabled-arrow-color: var(--color-text-primary),
+    ));
+  }
+
+  &__error {
+    color: var(--color-error);
+  }
+
+  &__actions {
+    display: flex;
+    gap: var(--spacing-md);
+    padding-top: var(--spacing-lg);
+    border-top: 1px solid var(--color-border);
+
+    button {
+      flex: 1;
+      min-width: 0;
+      height: 48px;
+      border-radius: 0.5rem;
+      font-weight: var(--font-weight-bold);
+    }
+  }
+
+  &__cancel {
+    background-color: var(--color-transaction-row-even);
+    border: 1px solid var(--color-transaction-form-border);
+
+    @include mat.button-overrides((
+      text-label-text-color: var(--color-primary),
+    ));
+  }
+
+  &__save {
+    @include mat.button-overrides((
+      filled-container-color: var(--color-primary),
+      filled-label-text-color: var(--color-summary-text),
+    ));
+  }
+}
+
+@media (min-width: bp.$breakpoint-tablet) {
+  .transaction-form {
+    padding: var(--spacing-xl);
+
+    &__card {
+      padding: var(--spacing-xl);
+    }
+
+    &__type-options {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    &__fields {
+      grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.3fr)
+        minmax(0, 1fr);
+    }
+
+    &__actions {
+      justify-content: flex-end;
+
+      button {
+        flex: 0 1 160px;
+      }
+    }
+  }
+}
+
+:host ::ng-deep .mat-mdc-text-field-wrapper {
+  background-color: var(--color-transaction-form-field-background);
+}

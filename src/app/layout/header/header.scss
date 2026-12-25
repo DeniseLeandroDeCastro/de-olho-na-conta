@@ -20,7 +20,7 @@
   &__title {
     font-size: 1rem;
     font-weight: 600;
-    color: var(--color-primary);
+    color: var(--color-sidebar-text);
   }
 
   &__menu-button {
@@ -33,19 +33,19 @@
     border: 0;
     border-radius: 0.75rem;
     background-color: transparent;
-    color: var(--color-primary);
+    color: var(--color-sidebar-text);
     cursor: pointer;
 
     &:hover {
       background-color: color-mix(
         in srgb,
-        var(--color-primary) 10%,
+        var(--color-sidebar-text) 12%,
         transparent
       );
     }
 
     &:focus-visible {
-      outline: 2px solid var(--color-primary);
+      outline: 2px solid var(--color-sidebar-text);
       outline-offset: 2px;
     }
   }

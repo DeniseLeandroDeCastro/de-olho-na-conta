@@ -3,11 +3,19 @@
   aria-labelledby="transactions-title"
 >
   <div class="transactions__heading">
-    <h1 id="transactions-title">Movimentações</h1>
+    <div>
+      <h1>Movimentações</h1>
+      <p>Consulte e gerencie suas receitas e despesas.</p>
+    </div>
 
-    <p>
-      Consulte e gerencie suas receitas e despesas.
-    </p>
+    <a
+      mat-flat-button
+      routerLink="/transactions/new"
+      class="transactions__new-button"
+    >
+      <mat-icon>add</mat-icon>
+      Nova movimentação
+    </a>
   </div>
 
   @if (isLoading()) {
@@ -28,7 +36,15 @@
     />
   } @else {
     <div class="transactions__filters">
-      <mat-form-field appearance="outline">
+
+      <h2 class="transactions__filters-title">
+        Pesquisar e filtrar
+      </h2>
+
+      <mat-form-field
+        appearance="outline"
+        subscriptSizing="dynamic"
+      >
         <mat-label>Pesquisar movimentação</mat-label>
 
         <mat-icon matPrefix>search</mat-icon>
@@ -43,7 +59,10 @@
       </mat-form-field>
 
       <div class="transactions__filter-options">
-        <mat-form-field appearance="outline">
+        <mat-form-field
+          appearance="outline"
+          subscriptSizing="dynamic"
+        >
           <mat-label>Tipo</mat-label>
 
           <mat-select
@@ -56,7 +75,10 @@
           </mat-select>
         </mat-form-field>
 
-        <mat-form-field appearance="outline">
+        <mat-form-field
+          appearance="outline"
+          subscriptSizing="dynamic"
+        >
           <mat-label>Categoria</mat-label>
 
           <mat-select

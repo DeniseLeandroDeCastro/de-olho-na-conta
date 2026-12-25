@@ -58,11 +58,11 @@
 
   &--income {
     background-color: var(--color-income-background);
-    color: var(--color-income-text);
+    color: var(--color-summary-text);
   }
 
   &--expense {
     background-color: var(--color-expense-background);
-    color: var(--color-expense-text);
+    color: var(--color-summary-text);
   }
 }

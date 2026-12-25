@@ -8,3 +8,5 @@ export interface Transaction {
   type: TransactionType;
   date: string;
 }
+
+export type CreateTransaction = Omit<Transaction, 'id'>;

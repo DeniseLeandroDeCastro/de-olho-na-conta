@@ -4,15 +4,19 @@ import { Chart } from 'chart.js';
 
 import { IncomeExpenseChart } from './income-expense-chart';
 
-const { chartMock } = vi.hoisted(() => ({
-  chartMock: {
-    data: {
-      datasets: [{ data: [] as number[] }],
+const { chartMock } = vi.hoisted(() => {
+  vi.resetModules();
+
+  return {
+    chartMock: {
+      data: {
+        datasets: [{ data: [] as number[] }],
+      },
+      update: vi.fn(),
+      destroy: vi.fn(),
     },
-    update: vi.fn(),
-    destroy: vi.fn(),
-  },
-}));
+  };
+});
 
 vi.mock('chart.js', () => ({
   Chart: Object.assign(

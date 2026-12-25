@@ -1,0 +1,143 @@
+<section
+  class="transaction-form"
+  aria-labelledby="transaction-form-title"
+>
+  <div class="transaction-form__heading">
+    <h1 id="transaction-form-title">
+      Nova movimentação
+    </h1>
+
+    <p>
+      Registre uma receita ou despesa e mantenha suas finanças em dia.
+    </p>
+  </div>
+
+  <form
+    class="transaction-form__card"
+    [formGroup]="form"
+    (ngSubmit)="save()"
+  >
+    <fieldset class="transaction-form__type">
+      <legend>Tipo de movimentação</legend>
+
+      <mat-radio-group
+        class="transaction-form__type-options"
+        formControlName="type"
+        (change)="updateType($event.value)"
+      >
+        <mat-radio-button
+          class="transaction-form__option
+                 transaction-form__option--income"
+          value="income"
+        >
+          <span class="transaction-form__option-content">
+            <strong>Receita</strong>
+            <small>Entrada de dinheiro</small>
+          </span>
+        </mat-radio-button>
+
+        <mat-radio-button
+          class="transaction-form__option
+                 transaction-form__option--expense"
+          value="expense"
+        >
+          <span class="transaction-form__option-content">
+            <strong>Despesa</strong>
+            <small>Saída de dinheiro</small>
+          </span>
+        </mat-radio-button>
+      </mat-radio-group>
+    </fieldset>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Descrição</mat-label>
+
+      <input
+        matInput
+        formControlName="description"
+        placeholder="Ex.: Aluguel, Supermercado, Energia..."
+      />
+
+      @if (form.controls.description.invalid) {
+        <mat-error>Informe uma descrição.</mat-error>
+      }
+    </mat-form-field>
+
+    <div class="transaction-form__fields">
+      <mat-form-field appearance="outline">
+        <mat-label>Valor</mat-label>
+
+        <span matTextPrefix>R$&nbsp;</span>
+
+        <input
+          matInput
+          type="text"
+          inputmode="numeric"
+          placeholder="0,00"
+          [value]="formattedAmount()"
+          (input)="updateAmount($event)"
+          (blur)="form.controls.amount.markAsTouched()"
+          required
+        />
+
+        @if (
+          form.controls.amount.touched &&
+          form.controls.amount.invalid
+          ) {
+          <mat-hint class="transaction-form__error">
+            Informe um valor maior que zero.
+          </mat-hint>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Categoria</mat-label>
+
+        <mat-select formControlName="category">
+          @for (category of categories(); track category) {
+            <mat-option [value]="category">
+              {{ category }}
+            </mat-option>
+          }
+        </mat-select>
+
+        @if (form.controls.category.hasError('required')) {
+          <mat-error>Selecione uma categoria.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Data</mat-label>
+
+        <input
+          matInput
+          type="date"
+          formControlName="date"
+        />
+
+        @if (form.controls.date.hasError('required')) {
+          <mat-error>Informe uma data.</mat-error>
+        }
+      </mat-form-field>
+    </div>
+
+    <div class="transaction-form__actions">
+      <button
+        mat-button
+        type="button"
+        class="transaction-form__cancel"
+        (click)="cancel()"
+      >
+        Cancelar
+      </button>
+
+      <button
+        mat-flat-button
+        type="submit"
+        class="transaction-form__save"
+      >
+        Salvar
+      </button>
+    </div>
+  </form>
+</section>

@@ -1,4 +1,5 @@
 @use '../../../styles/breakpoints' as bp;
+@use '@angular/material' as mat;
 
 .transactions {
   max-width: 1200px;
@@ -6,6 +7,9 @@
   padding: var(--spacing-lg) var(--spacing-md);
 
   &__heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
     margin-bottom: var(--spacing-xl);
 
     h1 {
@@ -22,21 +26,63 @@
     }
   }
 
+  &__new-button {
+    min-height: 48px;
+    border-radius: 0.75rem;
+    font-weight: var(--font-weight-semibold);
+
+    @include mat.button-overrides((
+      filled-container-color: var(--color-primary),
+      filled-label-text-color: var(--color-surface),
+    ));
+  }
+
   &__filters {
     width: 100%;
-    margin-bottom: var(--spacing-md);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+    background-color: var(--color-sidebar-background);
+    border-radius: 1rem;
+
+    @include mat.form-field-overrides((
+      outlined-container-shape: 0.5rem,
+      outlined-outline-color: var(--color-sidebar-text),
+      outlined-hover-outline-color: var(--color-sidebar-text),
+      outlined-focus-outline-color: var(--color-sidebar-text),
+      outlined-label-text-color: var(--color-sidebar-text),
+      outlined-hover-label-text-color: var(--color-sidebar-text),
+      outlined-focus-label-text-color: var(--color-sidebar-text),
+      outlined-input-text-color: var(--color-sidebar-text),
+      outlined-input-text-placeholder-color: var(--color-sidebar-text),
+      leading-icon-color: var(--color-sidebar-text),
+    ));
+
+    @include mat.select-overrides((
+      enabled-trigger-text-color: var(--color-sidebar-text),
+      enabled-arrow-color: var(--color-sidebar-text),
+      focused-arrow-color: var(--color-sidebar-text),
+    ));
 
     mat-form-field {
       display: block;
       width: 100%;
+      min-width: 0;
       box-sizing: border-box;
     }
+  }
+
+  &__filters-title {
+    margin: 0 0 var(--spacing-md);
+    color: var(--color-sidebar-text);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
   }
 
   &__filter-options {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--spacing-sm);
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
   }
 }
 
@@ -44,9 +90,34 @@
   .transactions {
     padding: var(--spacing-xl);
 
+    &__heading {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
     &__filter-options {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--spacing-md);
     }
+  }
+}
+
+app-transaction-list {
+  --transaction-list-padding: 0;
+
+  --transaction-header-background: var(--color-transaction-header);
+  --transaction-header-title: var(--color-surface);
+  --transaction-header-description: var(--color-surface);
+  --transaction-header-padding: var(--spacing-lg);
+
+  --transaction-item-padding: var(--spacing-lg);
+  --transaction-row-odd: var(--color-transaction-row-odd);
+  --transaction-row-even: var(--color-transaction-row-even);
+}
+
+@media (max-width: bp.$breakpoint-tablet) {
+  app-transaction-list {
+    --transaction-header-padding: var(--spacing-md);
+    --transaction-item-padding: var(--spacing-md);
   }
 }

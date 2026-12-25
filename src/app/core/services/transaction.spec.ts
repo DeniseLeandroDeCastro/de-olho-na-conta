@@ -3,7 +3,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 
 import { TransactionService } from './transaction';
-import { Transaction } from '../models/transaction';
+import { Transaction, CreateTransaction } from '../models/transaction';
 
 describe('TransactionService', () => {
   let service: TransactionService;
@@ -29,6 +29,19 @@ describe('TransactionService', () => {
       date: '2026-12-06',
     },
   ];
+
+  const newTransaction: CreateTransaction = {
+    description: 'Farmácia',
+    category: 'Saúde',
+    amount: 8500,
+    type: 'expense',
+    date: '2026-12-25',
+  };
+
+  const createdTransaction: Transaction = {
+    id: '3',
+    ...newTransaction,
+  };
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -80,6 +93,59 @@ describe('TransactionService', () => {
 
   it('should propagate an HTTP error', () => {
     service.getTransactions().subscribe({
+      next: () => {
+        throw new Error('Expected an HTTP error');
+      },
+      error: (error) => {
+        expect(error.status).toBe(500);
+      },
+    });
+
+    const request = httpMock.expectOne(apiUrl);
+
+    request.flush('Internal Server Error', {
+      status: 500,
+      statusText: 'Internal Server Error',
+    });
+  });
+
+  it('should perform a POST request', () => {
+    service.createTransaction(newTransaction).subscribe();
+
+    const request = httpMock.expectOne(apiUrl);
+
+    expect(request.request.method).toBe('POST');
+
+    request.flush(createdTransaction);
+  });
+
+  it('should send the transaction data without an id', () => {
+    service.createTransaction(newTransaction).subscribe();
+
+    const request = httpMock.expectOne(apiUrl);
+
+    expect(request.request.body).toEqual(newTransaction);
+    expect(request.request.body.id).toBeUndefined();
+
+    request.flush(createdTransaction);
+  });
+
+  it('should return the created transaction with an id', () => {
+    service.createTransaction(newTransaction).subscribe((transaction) => {
+      expect(transaction).toEqual(createdTransaction);
+      expect(transaction.id).toBe('3');
+    });
+
+    const request = httpMock.expectOne(apiUrl);
+
+    request.flush(createdTransaction, {
+      status: 201,
+      statusText: 'Created',
+    });
+  });
+
+  it('should propagate an HTTP error when creating a transaction', () => {
+    service.createTransaction(newTransaction).subscribe({
       next: () => {
         throw new Error('Expected an HTTP error');
       },

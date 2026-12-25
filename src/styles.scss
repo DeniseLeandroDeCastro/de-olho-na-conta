@@ -12,7 +12,10 @@ html {
       primary: mat.$magenta-palette,
       tertiary: mat.$violet-palette,
     ),
-    typography: Roboto,
+    typography: (
+      plain-family: (Roboto, Arial, sans-serif),
+      brand-family: (Roboto, Arial, sans-serif),
+    ),
     density: 0,
   ));
 

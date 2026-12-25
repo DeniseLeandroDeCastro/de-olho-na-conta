@@ -21,6 +21,9 @@ import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSelectModule } from '@angular/material/select';
 
+import { RouterLink } from '@angular/router';
+import { MatButtonModule } from '@angular/material/button';
+
 @Component({
   selector: 'app-transactions',
   imports: [
@@ -32,6 +35,8 @@ import { MatSelectModule } from '@angular/material/select';
     MatInputModule,
     MatIconModule,
     MatSelectModule,
+    RouterLink,
+    MatButtonModule,
   ],
   templateUrl: './transactions.html',
   styleUrl: './transactions.scss',
@@ -50,9 +55,9 @@ export class Transactions {
   readonly selectedCategory = signal('all');
 
   readonly categories = computed(() =>
-    [...new Set(
-      this.transactions().map((transaction) => transaction.category),
-    )].sort((first, second) => first.localeCompare(second, 'pt-BR')),
+    [...new Set(this.transactions().map((transaction) => transaction.category))].sort(
+      (first, second) => first.localeCompare(second, 'pt-BR'),
+    ),
   );
 
   readonly filteredTransactions = computed(() => {
@@ -61,15 +66,11 @@ export class Transactions {
     const category = this.selectedCategory();
 
     return this.transactions().filter((transaction) => {
-      const matchesSearch = transaction.description
-        .toLowerCase()
-        .includes(search);
+      const matchesSearch = transaction.description.toLowerCase().includes(search);
 
-      const matchesType =
-        type === 'all' || transaction.type === type;
+      const matchesType = type === 'all' || transaction.type === type;
 
-      const matchesCategory =
-        category === 'all' || transaction.category === category;
+      const matchesCategory = category === 'all' || transaction.category === category;
 
       return matchesSearch && matchesType && matchesCategory;
     });
@@ -92,9 +93,7 @@ export class Transactions {
       .subscribe({
         next: (transactions) => this.transactions.set(transactions),
         error: () => {
-          this.errorMessage.set(
-            'Não foi possível carregar as movimentações.',
-          );
+          this.errorMessage.set('Não foi possível carregar as movimentações.');
         },
       });
   }

@@ -6,16 +6,18 @@
 }
 
 .transaction-list {
-  background-color: var(--color-surface);
+  background-color: var(--color-transaction-list-background);
   border: 1px solid var(--color-border);
   border-radius: 1rem;
-  padding: var(--spacing-lg);
+  padding: var(--transaction-list-padding, var(--spacing-lg));
+  overflow: hidden;
 
   &__header {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-xs);
-    padding-bottom: var(--spacing-md);
+    padding: var(--transaction-header-padding, 0 0 var(--spacing-md));
+    background-color: var(--transaction-header-background, transparent);
     border-bottom: 1px solid var(--color-border);
   }
 
@@ -23,13 +25,13 @@
     margin: 0;
     font-size: 1.125rem;
     font-weight: 600;
-    color: var(--color-text-primary);
+    color: var(--transaction-header-title, var(--color-text-primary));
   }
 
   &__description {
     margin: 0;
     font-size: 0.875rem;
-    color: var(--color-text-secondary);
+    color: var(--transaction-header-description, var(--color-text-secondary));
   }
 
   &__items {
@@ -39,6 +41,16 @@
   }
 
   &__item {
+    padding-inline: var(--transaction-item-padding, 0);
+
+    &:nth-child(odd) {
+      background-color: var(--transaction-row-odd, transparent);
+    }
+
+    &:nth-child(even) {
+      background-color: var(--transaction-row-even, transparent);
+    }
+
     &:not(:last-child) {
       border-bottom: 1px solid var(--color-border);
     }
@@ -47,7 +59,7 @@
 
 @media (max-width: bp.$breakpoint-tablet) {
   .transaction-list {
-    padding: var(--spacing-md);
+    padding: var(--transaction-list-padding, var(--spacing-md));
 
     &__title {
       font-size: 1rem;

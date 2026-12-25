@@ -6,6 +6,7 @@ import { Observable, of, Subject, throwError } from 'rxjs';
 import { Transactions } from './transactions';
 import { Transaction } from '../../core/models/transaction';
 import { TransactionService } from '../../core/services/transaction';
+import { provideRouter } from '@angular/router';
 
 describe('Transactions', () => {
   let component: Transactions;
@@ -55,6 +56,7 @@ describe('Transactions', () => {
     await TestBed.configureTestingModule({
       imports: [Transactions],
       providers: [
+        provideRouter([]),
         {
           provide: TransactionService,
           useValue: {

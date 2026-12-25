@@ -9,4 +9,11 @@ export const routes: Routes = [
     path: 'transactions',
     loadComponent: () => import('./features/transactions/transactions').then((m) => m.Transactions),
   },
+  {
+    path: 'transactions/new',
+    loadComponent: () =>
+      import('./features/transactions/components/transaction-form/transaction-form').then(
+        (m) => m.TransactionForm,
+      ),
+  },
 ];

@@ -55,3 +55,23 @@ app-transaction-list {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+app-transaction-list {
+  --transaction-list-padding: 0;
+
+  --transaction-header-background: var(--color-transaction-header);
+  --transaction-header-title: var(--color-surface);
+  --transaction-header-description: var(--color-surface);
+  --transaction-header-padding: var(--spacing-lg);
+
+  --transaction-item-padding: var(--spacing-lg);
+  --transaction-row-odd: var(--color-transaction-row-odd);
+  --transaction-row-even: var(--color-transaction-row-even);
+}
+
+@media (max-width: bp.$breakpoint-tablet) {
+  app-transaction-list {
+    --transaction-header-padding: var(--spacing-md);
+    --transaction-item-padding: var(--spacing-md);
+  }
+}
